@@ -31,5 +31,6 @@
     "Reflects 60% of the next hit you take.": "Renvoie 60 % du prochain coup reçu.",
     "Lightning.": "Éclair.",
     "16 damage right away.": "16 dégâts tout de suite.",
-    "Everyone starts with 125 points. Only the split changes.": "Tous commencent avec 125 points. Seule la répartition change."
+    "Everyone starts with :points points. Only the split changes.": "Tous commencent avec :points points. Seule la répartition change.",
+    "No character is available yet.": "Aucun personnage disponible pour le moment."
 }

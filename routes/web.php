@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ChooseCharacterController;
 use App\Http\Controllers\DiscordAuthController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
@@ -22,7 +23,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
-    Route::view('characters/choose', 'pages::characters.choose')->name('characters.choose');
+    Route::get('characters/choose', ChooseCharacterController::class)->name('characters.choose');
     Route::post('logout', [DiscordAuthController::class, 'logout'])->name('logout');
 });
 

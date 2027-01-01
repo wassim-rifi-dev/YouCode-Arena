@@ -31,5 +31,6 @@
     "Reflects 60% of the next hit you take.": "ترد 60% من الضربة القادمة التي تتلقاها.",
     "Lightning.": "البرق.",
     "16 damage right away.": "16 ضرراً على الفور.",
-    "Everyone starts with 125 points. Only the split changes.": "الجميع يبدأ بـ 125 نقطة. التوزيع وحده يختلف."
+    "Everyone starts with :points points. Only the split changes.": "الجميع يبدأ بـ :points نقطة. التوزيع وحده يختلف.",
+    "No character is available yet.": "لا توجد أي شخصية متاحة حالياً."
 }
