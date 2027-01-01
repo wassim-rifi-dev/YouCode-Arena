@@ -16,8 +16,17 @@
         </form>
     </div>
 
-    {{-- Static for now: method="dialog" closes the popup without sending anything. --}}
-    <form method="dialog" class="flex flex-col gap-5 p-4">
+    <form method="POST" action="{{ route('admin.questions.store') }}" class="flex flex-col gap-5 p-4">
+        @csrf
+
+        @if ($errors->question->any())
+            <ul role="alert" class="border-2 border-red-700 bg-red-50 px-4 py-2 text-sm text-red-800">
+                @foreach ($errors->question->all() as $message)
+                    <li>{{ $message }}</li>
+                @endforeach
+            </ul>
+        @endif
+
         <div class="grid gap-3 sm:grid-cols-3">
             <label class="flex flex-col gap-1 font-semibold">
                 {{ __('Type') }}
@@ -26,8 +35,8 @@
                     class="{{ $field }}"
                     onchange="this.form.querySelectorAll('[data-types]').forEach((element) => element.hidden = ! element.dataset.types.split(' ').includes(this.value))"
                 >
-                    @foreach (['QCM', 'QCM_MULTIPLE', 'TRUE_FALSE', 'CODE_OUTPUT', 'FIND_ERROR', 'FILL_BLANK', 'ORDERING', 'MATCHING'] as $type)
-                        <option value="{{ $type }}">{{ $type }}</option>
+                    @foreach (\App\Http\Requests\Admin\StoreQuestionRequest::TYPES as $type)
+                        <option value="{{ $type }}" @selected(old('type') === $type)>{{ $type }}</option>
                     @endforeach
                 </select>
             </label>
@@ -36,41 +45,49 @@
                 {{ __('Difficulty') }}
                 <select name="difficulty" class="{{ $field }}">
                     @foreach (\App\Enums\QuestionDifficulty::cases() as $difficulty)
-                        <option value="{{ $difficulty->value }}">{{ __($difficulty->name) }}</option>
+                        <option value="{{ $difficulty->value }}" @selected(old('difficulty') === $difficulty->value)>{{ __($difficulty->name) }}</option>
                     @endforeach
                 </select>
             </label>
 
             <label class="flex flex-col gap-1 font-semibold">
                 {{ __('Category') }}
-                <input type="text" name="category" placeholder="html, css, js..." class="{{ $field }}">
+                <input type="text" name="category" value="{{ old('category') }}" required maxlength="50" placeholder="html, css, js..." class="{{ $field }}">
             </label>
         </div>
 
         <fieldset class="flex flex-col gap-2">
             <legend class="mb-2 font-bold">{{ __('Question') }}</legend>
             @foreach ($languages as $language => $direction)
-                <input type="text" name="question[{{ $language }}]" dir="{{ $direction }}" placeholder="{{ strtoupper($language) }}" aria-label="{{ __('Question') }} {{ strtoupper($language) }}" class="{{ $field }}">
+                <input type="text" name="question[{{ $language }}]" value="{{ old("question.$language") }}" dir="{{ $direction }}" placeholder="{{ strtoupper($language) }}" aria-label="{{ __('Question') }} {{ strtoupper($language) }}" class="{{ $field }}">
             @endforeach
         </fieldset>
 
-        <label class="flex flex-col gap-1 font-semibold">
-            {{ __('Code (optional)') }}
-            <textarea name="code" rows="3" dir="ltr" class="{{ $field }} py-2 font-mono text-sm"></textarea>
-        </label>
+        <div class="flex flex-col gap-2">
+            <label class="flex flex-col gap-1 font-semibold">
+                {{ __('Code (optional)') }}
+                <textarea name="code" rows="3" dir="ltr" class="{{ $field }} py-2 font-mono text-sm">{{ old('code') }}</textarea>
+            </label>
+            <select name="code_language" aria-label="{{ __('Code language') }}" class="{{ $field }} sm:max-w-60">
+                <option value="">{{ __('Code language') }}</option>
+                @foreach (\App\Http\Requests\Admin\StoreQuestionRequest::CODE_LANGUAGES as $codeLanguage)
+                    <option value="{{ $codeLanguage }}" @selected(old('code_language') === $codeLanguage)>{{ $codeLanguage }}</option>
+                @endforeach
+            </select>
+        </div>
 
         <fieldset data-types="QCM QCM_MULTIPLE CODE_OUTPUT FIND_ERROR" class="flex flex-col gap-3">
             <legend class="mb-2 font-bold">{{ __('Options') }}</legend>
             @foreach (['A', 'B', 'C', 'D', 'E'] as $option)
                 <div @if ($option === 'E') data-types="QCM_MULTIPLE" hidden @endif class="flex items-start gap-3">
                     <label class="flex min-h-11 w-12 shrink-0 cursor-pointer items-center gap-2 font-bold" title="{{ __('Correct answer') }}">
-                        <input type="radio" name="answer" value="{{ $option }}" data-types="QCM CODE_OUTPUT FIND_ERROR" class="size-5 accent-[#1e68a8]">
-                        <input type="checkbox" name="answers[]" value="{{ $option }}" data-types="QCM_MULTIPLE" hidden class="size-5 accent-[#1e68a8]">
+                        <input type="radio" name="answer" value="{{ $option }}" @checked(old('answer') === $option) data-types="QCM CODE_OUTPUT FIND_ERROR" class="size-5 accent-[#1e68a8]">
+                        <input type="checkbox" name="answers[]" value="{{ $option }}" @checked(in_array($option, (array) old('answers', []), true)) data-types="QCM_MULTIPLE" hidden class="size-5 accent-[#1e68a8]">
                         {{ $option }}
                     </label>
                     <div class="grid flex-1 gap-2 sm:grid-cols-3">
                         @foreach ($languages as $language => $direction)
-                            <input type="text" name="options[{{ $option }}][{{ $language }}]" dir="{{ $direction }}" placeholder="{{ strtoupper($language) }}" aria-label="{{ $option }} {{ strtoupper($language) }}" class="{{ $field }}">
+                            <input type="text" name="options[{{ $option }}][{{ $language }}]" value="{{ old("options.$option.$language") }}" dir="{{ $direction }}" placeholder="{{ strtoupper($language) }}" aria-label="{{ $option }} {{ strtoupper($language) }}" class="{{ $field }}">
                         @endforeach
                     </div>
                 </div>
@@ -82,7 +99,7 @@
             <div class="flex gap-6">
                 @foreach (['true' => __('True'), 'false' => __('False')] as $value => $label)
                     <label class="flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
-                        <input type="radio" name="boolean_answer" value="{{ $value }}" class="size-5 accent-[#1e68a8]">
+                        <input type="radio" name="boolean_answer" value="{{ $value }}" @checked(old('boolean_answer') === $value) class="size-5 accent-[#1e68a8]">
                         {{ $label }}
                     </label>
                 @endforeach
@@ -91,17 +108,17 @@
 
         <label data-types="FILL_BLANK" hidden class="flex flex-col gap-1 font-semibold">
             {{ __('Accepted answers (one per line)') }}
-            <textarea name="accepted_answers" rows="3" dir="ltr" class="{{ $field }} py-2"></textarea>
+            <textarea name="accepted_answers" rows="3" dir="ltr" class="{{ $field }} py-2">{{ old('accepted_answers') }}</textarea>
         </label>
 
         <fieldset data-types="ORDERING" hidden class="flex flex-col gap-2">
             <legend class="mb-2 font-bold">{{ __('Items in the correct order') }}</legend>
-            @foreach (range(1, 5) as $position)
+            @foreach (range(1, \App\Http\Requests\Admin\StoreQuestionRequest::ORDERING_ROWS) as $position)
                 <div class="flex items-start gap-3">
                     <span class="flex min-h-11 w-12 shrink-0 items-center font-bold">{{ $position }}</span>
                     <div class="grid flex-1 gap-2 sm:grid-cols-3">
                         @foreach ($languages as $language => $direction)
-                            <input type="text" name="items[{{ $position }}][{{ $language }}]" dir="{{ $direction }}" placeholder="{{ strtoupper($language) }}" aria-label="{{ $position }} {{ strtoupper($language) }}" class="{{ $field }}">
+                            <input type="text" name="items[{{ $position }}][{{ $language }}]" value="{{ old("items.$position.$language") }}" dir="{{ $direction }}" placeholder="{{ strtoupper($language) }}" aria-label="{{ $position }} {{ strtoupper($language) }}" class="{{ $field }}">
                         @endforeach
                     </div>
                 </div>
@@ -110,14 +127,14 @@
 
         <fieldset data-types="MATCHING" hidden class="flex flex-col gap-4">
             <legend class="mb-2 font-bold">{{ __('Matching pairs') }}</legend>
-            @foreach (range(1, 4) as $pair)
+            @foreach (range(1, \App\Http\Requests\Admin\StoreQuestionRequest::MATCHING_ROWS) as $pair)
                 <div class="flex items-start gap-3">
                     <span class="flex min-h-11 w-12 shrink-0 items-center font-bold">{{ $pair }}</span>
                     <div class="flex flex-1 flex-col gap-2">
                         @foreach (['left' => __('Left'), 'right' => __('Right')] as $side => $sideLabel)
                             <div class="grid gap-2 sm:grid-cols-3">
                                 @foreach ($languages as $language => $direction)
-                                    <input type="text" name="pairs[{{ $pair }}][{{ $side }}][{{ $language }}]" dir="{{ $direction }}" placeholder="{{ $sideLabel }} {{ strtoupper($language) }}" aria-label="{{ $pair }} {{ $sideLabel }} {{ strtoupper($language) }}" class="{{ $field }}">
+                                    <input type="text" name="pairs[{{ $pair }}][{{ $side }}][{{ $language }}]" value="{{ old("pairs.$pair.$side.$language") }}" dir="{{ $direction }}" placeholder="{{ $sideLabel }} {{ strtoupper($language) }}" aria-label="{{ $pair }} {{ $sideLabel }} {{ strtoupper($language) }}" class="{{ $field }}">
                                 @endforeach
                             </div>
                         @endforeach
@@ -126,11 +143,16 @@
             @endforeach
         </fieldset>
 
-        <p class="text-sm text-zinc-500">{{ __('Static preview: nothing is saved yet.') }}</p>
-
         <div class="flex justify-end gap-2">
             <button type="button" class="min-h-11 cursor-pointer border-2 border-[#0d2343] px-5 font-bold hover:bg-[#eef1f6]" onclick="this.closest('dialog').close()">{{ __('Cancel') }}</button>
             <button type="submit" class="min-h-11 cursor-pointer bg-[#0d2343] px-5 font-bold text-white hover:bg-[#1e68a8]">{{ __('Save') }}</button>
         </div>
     </form>
 </dialog>
+
+@if ($errors->question->any())
+    <script>
+        document.getElementById('new-question').showModal();
+        document.querySelector('#new-question [name=type]').dispatchEvent(new Event('change'));
+    </script>
+@endif

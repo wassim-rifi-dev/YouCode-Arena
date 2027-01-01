@@ -79,12 +79,15 @@
     "Matching pairs": "Paires à associer",
     "Left": "Gauche",
     "Right": "Droite",
-    "Static preview: nothing is saved yet.": "Aperçu statique : rien n’est encore enregistré.",
     "Cancel": "Annuler",
     "Save": "Enregistrer",
     "No question found.": "Aucune question trouvée.",
     "All types": "Tous les types",
     "All difficulties": "Toutes les difficultés",
     "All categories": "Toutes les catégories",
-    ":count questions": ":count questions"
+    ":count questions": ":count questions",
+    "Code language": "Langage du code",
+    "Question saved.": "Question enregistrée.",
+    "The :attribute field is required.": "Le champ :attribute est obligatoire.",
+    "The selected :attribute is invalid.": "La valeur de :attribute est invalide."
 }

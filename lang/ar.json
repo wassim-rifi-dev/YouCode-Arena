@@ -79,12 +79,15 @@
     "Matching pairs": "الأزواج المتطابقة",
     "Left": "اليسار",
     "Right": "اليمين",
-    "Static preview: nothing is saved yet.": "معاينة ثابتة: لا يتم حفظ أي شيء بعد.",
     "Cancel": "إلغاء",
     "Save": "حفظ",
     "No question found.": "لم يتم العثور على أي سؤال.",
     "All types": "كل الأنواع",
     "All difficulties": "كل مستويات الصعوبة",
     "All categories": "كل الفئات",
-    ":count questions": "عدد الأسئلة: :count"
+    ":count questions": "عدد الأسئلة: :count",
+    "Code language": "لغة الكود",
+    "Question saved.": "تم حفظ السؤال.",
+    "The :attribute field is required.": "الحقل :attribute مطلوب.",
+    "The selected :attribute is invalid.": "قيمة :attribute غير صالحة."
 }

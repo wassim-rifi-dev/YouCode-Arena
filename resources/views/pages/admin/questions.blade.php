@@ -1,4 +1,8 @@
 <x-layouts::admin :title="__('Questions')">
+    @if (session('status'))
+        <p role="status" class="border-2 border-green-700 bg-green-50 px-4 py-3 font-semibold text-green-800">{{ session('status') }}</p>
+    @endif
+
     <div class="flex flex-wrap items-center justify-between gap-3">
         <form method="GET" action="{{ route('admin.questions') }}" role="search" class="flex flex-wrap items-center gap-2">
             @php($select = 'min-h-11 border-2 border-[#0d2343] bg-white px-3 scheme-light focus-visible:outline-4 focus-visible:outline-[#ffd03f]')

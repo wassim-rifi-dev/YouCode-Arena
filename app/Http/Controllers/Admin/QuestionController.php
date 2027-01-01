@@ -4,14 +4,18 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\QuestionDifficulty;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreQuestionRequest;
 use App\Models\Question;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class QuestionController extends Controller
 {
+    private const PER_PAGE = 20;
+
     /**
      * List the questions, optionally filtered by type, difficulty and category.
      */
@@ -38,8 +42,20 @@ class QuestionController extends Controller
                 ->when($filters['difficulty'] !== '', fn (Builder $query) => $query->where('difficulty', $filters['difficulty']))
                 ->when($filters['category'] !== '', fn (Builder $query) => $query->where('contents->category', $filters['category']))
                 ->orderBy('id')
-                ->paginate(20)
+                ->paginate(self::PER_PAGE)
                 ->withQueryString(),
         ]);
+    }
+
+    /**
+     * Store a new question, then show the last page of the list, where it appears.
+     */
+    public function store(StoreQuestionRequest $request): RedirectResponse
+    {
+        Question::create($request->toAttributes());
+
+        return redirect()
+            ->route('admin.questions', ['page' => (int) ceil(Question::count() / self::PER_PAGE)])
+            ->with('status', __('Question saved.'));
     }
 }
