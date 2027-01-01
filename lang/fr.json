@@ -47,5 +47,14 @@
     "Player": "Joueur",
     "Admins": "Admins",
     "With a character": "Avec un personnage",
-    "No user yet.": "Aucun utilisateur pour le moment."
+    "No user yet.": "Aucun utilisateur pour le moment.",
+    "Close": "Fermer",
+    "Level": "Niveau",
+    "XP": "XP",
+    "Armor": "Armure",
+    "Potion": "Potion",
+    "Free points": "Points libres",
+    "Chosen on": "Choisi le",
+    "Updated on": "Mis à jour le",
+    "This user has not chosen a character yet.": "Cet utilisateur n’a pas encore choisi de personnage."
 }

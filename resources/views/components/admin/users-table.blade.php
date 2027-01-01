@@ -11,16 +11,16 @@
         </thead>
         <tbody class="divide-y divide-[#dbe3ec]">
             @forelse ($users as $user)
-                <tr class="hover:bg-[#f5f8fc]">
+                <tr class="cursor-pointer hover:bg-[#f5f8fc]" onclick="document.getElementById('user-{{ $user->id }}').showModal()">
                     <th scope="row" class="px-4 py-3 text-start font-semibold">
-                        <span class="flex items-center gap-3">
+                        <button type="button" class="flex cursor-pointer items-center gap-3 font-semibold focus-visible:outline-4 focus-visible:outline-[#ffd03f]" aria-haspopup="dialog">
                             @if ($user->avatar)
                                 <img src="{{ $user->avatar }}" alt="" class="size-9 object-cover">
                             @else
                                 <span class="flex size-9 items-center justify-center bg-[#1e68a8] font-bold text-white" aria-hidden="true">{{ mb_substr($user->name, 0, 1) }}</span>
                             @endif
                             {{ $user->name }}
-                        </span>
+                        </button>
                     </th>
                     <td class="px-4 py-3 text-sm text-zinc-500" dir="ltr">{{ $user->discord_id }}</td>
                     <td class="px-4 py-3">{{ $user->userCharacter?->character->name ?? '—' }}</td>
@@ -42,3 +42,7 @@
         </tbody>
     </table>
 </div>
+
+@foreach ($users as $user)
+    <x-admin.user-character-dialog :user="$user" />
+@endforeach
