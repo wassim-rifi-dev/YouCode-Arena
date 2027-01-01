@@ -53,9 +53,11 @@
             </thead>
             <tbody class="divide-y divide-[#dbe3ec]">
                 @forelse ($questions as $question)
-                    <tr>
+                    <tr class="cursor-pointer hover:bg-[#f5f8fc]" onclick="document.getElementById('question-{{ $question->id }}').showModal()">
                         <td class="px-4 py-3 text-zinc-500">{{ $questions->firstItem() + $loop->index }}</td>
-                        <th scope="row" class="min-w-64 px-4 py-3 text-start font-semibold">{{ data_get($question->contents, 'question.'.app()->getLocale()) }}</th>
+                        <th scope="row" class="min-w-64 px-4 py-3 text-start font-semibold">
+                            <button type="button" class="cursor-pointer text-start font-semibold focus-visible:outline-4 focus-visible:outline-[#ffd03f]" aria-haspopup="dialog">{{ data_get($question->contents, 'question.'.app()->getLocale()) }}</button>
+                        </th>
                         <td class="px-4 py-3 text-sm" dir="ltr">{{ $question->type }}</td>
                         <td class="px-4 py-3">
                             <span @class([
@@ -77,6 +79,10 @@
     </div>
 
     {{ $questions->links() }}
+
+    @foreach ($questions as $question)
+        <x-admin.question-details-dialog :question="$question" :number="$questions->firstItem() + $loop->index" />
+    @endforeach
 
     <x-admin.question-dialog />
 </x-layouts::admin>

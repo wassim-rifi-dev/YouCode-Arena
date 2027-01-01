@@ -89,5 +89,7 @@
     "Code language": "لغة الكود",
     "Question saved.": "تم حفظ السؤال.",
     "The :attribute field is required.": "الحقل :attribute مطلوب.",
-    "The selected :attribute is invalid.": "قيمة :attribute غير صالحة."
+    "The selected :attribute is invalid.": "قيمة :attribute غير صالحة.",
+    "Code": "الكود",
+    "Accepted answers": "الإجابات المقبولة"
 }
