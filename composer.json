@@ -11,7 +11,6 @@
     "require": {
         "php": "^8.3",
         "laravel/chisel": "^0.1.1",
-        "laravel/fortify": "^1.45.0",
         "laravel/framework": "^13.49,!=13.50.0",
         "laravel/socialite": "^5.33",
         "laravel/tinker": "^3.2",

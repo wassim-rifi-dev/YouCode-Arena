@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Livewire\Actions\Logout;
 use App\Models\User;
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
-use Laravel\Fortify\Events\TwoFactorAuthenticationChallenged;
 use Laravel\Socialite\Contracts\User as SocialiteUser;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\InvalidStateException;
@@ -51,28 +51,26 @@ class DiscordAuthController extends Controller
 
             $user = User::query()->where('email', Str::lower($discordUser->getEmail()))->first();
 
-            // Linking an unverified account would let whoever pre-registered this email keep access to it.
-            if ($user && (! $user->hasVerifiedEmail() || $user->discord_id)) {
-                return $this->fail(__('An account with this email already exists and cannot be linked. Log in with your password instead.'));
+            if ($user?->discord_id) {
+                return $this->fail(__('This email is already linked to another Discord account.'));
             }
 
             $user = $user ? $this->link($user, $discordUser) : $this->register($discordUser);
         }
 
-        if ($user->hasEnabledTwoFactorAuthentication()) {
-            $request->session()->put([
-                'login.id' => $user->getKey(),
-                'login.remember' => false,
-            ]);
-
-            TwoFactorAuthenticationChallenged::dispatch($user);
-
-            return redirect()->route('two-factor.login');
-        }
-
         Auth::login($user);
 
         return redirect()->intended(route('dashboard', absolute: false));
+    }
+
+    /**
+     * Log the current user out.
+     */
+    public function logout(Logout $logout): RedirectResponse
+    {
+        $logout();
+
+        return redirect()->route('home');
     }
 
     private function link(User $user, SocialiteUser $discordUser): User
@@ -89,8 +87,6 @@ class DiscordAuthController extends Controller
         $user->forceFill([
             'name' => $discordUser->getName(),
             'email' => Str::lower($discordUser->getEmail()),
-            'email_verified_at' => now(),
-            'password' => Str::password(32),
             'discord_id' => $discordUser->getId(),
         ])->save();
 
@@ -99,6 +95,6 @@ class DiscordAuthController extends Controller
 
     private function fail(string $message): RedirectResponse
     {
-        return redirect()->route('login')->withErrors(['email' => $message]);
+        return redirect()->route('login')->withErrors(['discord' => $message]);
     }
 }
