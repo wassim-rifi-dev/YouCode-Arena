@@ -82,5 +82,9 @@
     "Static preview: nothing is saved yet.": "Aperçu statique : rien n’est encore enregistré.",
     "Cancel": "Annuler",
     "Save": "Enregistrer",
-    "No question found.": "Aucune question trouvée."
+    "No question found.": "Aucune question trouvée.",
+    "All types": "Tous les types",
+    "All difficulties": "Toutes les difficultés",
+    "All categories": "Toutes les catégories",
+    ":count questions": ":count questions"
 }

@@ -1,5 +1,35 @@
 <x-layouts::admin :title="__('Questions')">
-    <div class="flex justify-end">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <form method="GET" action="{{ route('admin.questions') }}" role="search" class="flex flex-wrap items-center gap-2">
+            @php($select = 'min-h-11 border-2 border-[#0d2343] bg-white px-3 scheme-light focus-visible:outline-4 focus-visible:outline-[#ffd03f]')
+
+            <select name="type" onchange="this.form.requestSubmit()" aria-label="{{ __('Type') }}" class="{{ $select }}">
+                <option value="">{{ __('All types') }}</option>
+                @foreach ($types as $type)
+                    <option value="{{ $type }}" @selected($filters['type'] === $type)>{{ $type }}</option>
+                @endforeach
+            </select>
+
+            <select name="difficulty" onchange="this.form.requestSubmit()" aria-label="{{ __('Difficulty') }}" class="{{ $select }}">
+                <option value="">{{ __('All difficulties') }}</option>
+                @foreach (\App\Enums\QuestionDifficulty::cases() as $difficulty)
+                    <option value="{{ $difficulty->value }}" @selected($filters['difficulty'] === $difficulty->value)>{{ __($difficulty->name) }}</option>
+                @endforeach
+            </select>
+
+            <select name="category" onchange="this.form.requestSubmit()" aria-label="{{ __('Category') }}" class="{{ $select }}">
+                <option value="">{{ __('All categories') }}</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category }}" @selected($filters['category'] === $category)>{{ $category }}</option>
+                @endforeach
+            </select>
+
+            @if (array_filter($filters))
+                <a href="{{ route('admin.questions') }}" class="px-2 font-semibold underline underline-offset-4">{{ __('Clear') }}</a>
+            @endif
+
+            <span class="px-2 text-sm text-zinc-500">{{ __(':count questions', ['count' => $questions->total()]) }}</span>
+        </form>
         <button
             type="button"
             class="min-h-11 cursor-pointer bg-[#0d2343] px-5 font-bold text-white hover:bg-[#1e68a8] focus-visible:outline-4 focus-visible:outline-[#ffd03f]"
@@ -20,7 +50,7 @@
             <tbody class="divide-y divide-[#dbe3ec]">
                 @forelse ($questions as $question)
                     <tr>
-                        <td class="px-4 py-3 text-zinc-500">{{ $question->id }}</td>
+                        <td class="px-4 py-3 text-zinc-500">{{ $questions->firstItem() + $loop->index }}</td>
                         <th scope="row" class="min-w-64 px-4 py-3 text-start font-semibold">{{ data_get($question->contents, 'question.'.app()->getLocale()) }}</th>
                         <td class="px-4 py-3 text-sm" dir="ltr">{{ $question->type }}</td>
                         <td class="px-4 py-3">
