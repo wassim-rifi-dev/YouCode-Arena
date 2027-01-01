@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendDiscordWelcomeMessage;
 use App\Livewire\Actions\Logout;
 use App\Models\User;
 use GuzzleHttp\Exception\GuzzleException;
@@ -84,6 +85,8 @@ class DiscordAuthController extends Controller
         $user->forceFill(['avatar' => $discordUser->getAvatar()])->save();
 
         Auth::login($user);
+
+        SendDiscordWelcomeMessage::dispatchAfterResponse($user);
 
         return redirect()->intended(route('dashboard', absolute: false));
     }
