@@ -26,7 +26,7 @@
             </nav>
         </header>
 
-        <main class="flex flex-1 flex-col items-center justify-center px-4 py-10 text-center">
+        <main class="{{ $mainClass ?? 'flex flex-1 flex-col items-center justify-center px-4 py-10 text-center' }}">
             {{ $slot }}
         </main>
 

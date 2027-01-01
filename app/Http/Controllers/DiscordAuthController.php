@@ -88,6 +88,10 @@ class DiscordAuthController extends Controller
 
         SendDiscordWelcomeMessage::dispatchAfterResponse($user);
 
+        if ($user->userCharacter()->doesntExist()) {
+            return redirect()->route('characters.choose');
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 
