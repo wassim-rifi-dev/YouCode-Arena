@@ -37,6 +37,8 @@ Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group
     Route::get('users', [AdminUserController::class, 'index'])->name('users');
     Route::get('questions', [AdminQuestionController::class, 'index'])->name('questions');
     Route::post('questions', [AdminQuestionController::class, 'store'])->name('questions.store');
+    Route::put('questions/{question}', [AdminQuestionController::class, 'update'])->name('questions.update');
+    Route::delete('questions/{question}', [AdminQuestionController::class, 'destroy'])->name('questions.destroy');
 });
 
 require __DIR__.'/settings.php';

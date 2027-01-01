@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\QuestionDifficulty;
+use App\Models\Question;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Arr;
@@ -26,6 +27,66 @@ class StoreQuestionRequest extends FormRequest
      * @var string
      */
     protected $errorBag = 'question';
+
+    /**
+     * Turn a stored question back into the values of the form, to edit it.
+     *
+     * @return array<string, mixed>
+     */
+    public static function formValues(Question $question): array
+    {
+        $contents = $question->contents;
+        $answer = $contents['answer'] ?? null;
+
+        $values = [
+            'type' => $question->type,
+            'difficulty' => $question->difficulty->value,
+            'category' => $contents['category'] ?? '',
+            'question' => $contents['question'] ?? [],
+            'code' => data_get($contents, 'code.snippet', ''),
+            'code_language' => data_get($contents, 'code.language', ''),
+        ];
+
+        $options = self::textsById($contents['options'] ?? []);
+        $items = self::textsById($contents['items'] ?? []);
+        $left = self::textsById($contents['left'] ?? []);
+        $right = self::textsById($contents['right'] ?? []);
+
+        $rows = [];
+
+        if ($question->type === 'ORDERING') {
+            foreach (array_values((array) $answer) as $index => $id) {
+                $rows[$index + 1] = $items[$id] ?? [];
+            }
+        }
+
+        if ($question->type === 'MATCHING') {
+            $row = 1;
+
+            foreach ($left as $id => $text) {
+                $rows[$row++] = ['left' => $text, 'right' => $right[data_get($answer, (string) $id)] ?? []];
+            }
+        }
+
+        return $values + match ($question->type) {
+            'QCM', 'CODE_OUTPUT', 'FIND_ERROR' => ['options' => $options, 'answer' => $answer],
+            'QCM_MULTIPLE' => ['options' => $options, 'answers' => $answer],
+            'TRUE_FALSE' => ['boolean_answer' => $answer ? 'true' : 'false'],
+            'FILL_BLANK' => ['accepted_answers' => implode("\n", (array) $answer)],
+            'ORDERING' => ['items' => $rows],
+            'MATCHING' => ['pairs' => $rows],
+            default => [],
+        };
+    }
+
+    /**
+     * @param  array<int, array{id: string, text: array<string, string>}>  $entries
+     * @return array<int|string, array<string, string>>
+     */
+    private static function textsById(array $entries): array
+    {
+        return array_column($entries, 'text', 'id');
+    }
 
     /**
      * Get the validation rules, which depend on the type of the question.

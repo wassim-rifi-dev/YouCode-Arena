@@ -91,5 +91,11 @@
     "The :attribute field is required.": "Le champ :attribute est obligatoire.",
     "The selected :attribute is invalid.": "La valeur de :attribute est invalide.",
     "Code": "Code",
-    "Accepted answers": "Réponses acceptées"
+    "Accepted answers": "Réponses acceptées",
+    "Edit question": "Modifier la question",
+    "Edit": "Modifier",
+    "Delete": "Supprimer",
+    "Delete this question? This cannot be undone.": "Supprimer cette question ? Cette action est irréversible.",
+    "Question updated.": "Question modifiée.",
+    "Question deleted.": "Question supprimée."
 }

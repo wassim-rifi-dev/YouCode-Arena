@@ -120,4 +120,18 @@
             </section>
         @endisset
     </div>
+
+    <div class="flex justify-end gap-2 border-t border-[#dbe3ec] p-4">
+        <form
+            method="POST"
+            action="{{ route('admin.questions.destroy', ['question' => $question] + request()->except('edit')) }}"
+            onsubmit="return confirm({{ Js::from(__('Delete this question? This cannot be undone.')) }})"
+        >
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="min-h-11 cursor-pointer border-2 border-red-700 px-5 font-bold text-red-700 hover:bg-red-50">{{ __('Delete') }}</button>
+        </form>
+
+        <a href="{{ request()->fullUrlWithQuery(['edit' => $question->id]) }}" class="flex min-h-11 items-center bg-[#0d2343] px-5 font-bold text-white hover:bg-[#1e68a8]">{{ __('Edit') }}</a>
+    </div>
 </dialog>

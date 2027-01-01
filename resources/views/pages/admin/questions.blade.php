@@ -85,4 +85,8 @@
     @endforeach
 
     <x-admin.question-dialog />
+
+    @if ($editing)
+        <x-admin.question-dialog :question="$editing" />
+    @endif
 </x-layouts::admin>

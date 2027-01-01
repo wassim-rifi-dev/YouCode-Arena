@@ -91,5 +91,11 @@
     "The :attribute field is required.": "الحقل :attribute مطلوب.",
     "The selected :attribute is invalid.": "قيمة :attribute غير صالحة.",
     "Code": "الكود",
-    "Accepted answers": "الإجابات المقبولة"
+    "Accepted answers": "الإجابات المقبولة",
+    "Edit question": "تعديل السؤال",
+    "Edit": "تعديل",
+    "Delete": "حذف",
+    "Delete this question? This cannot be undone.": "هل تريد حذف هذا السؤال؟ لا يمكن التراجع عن ذلك.",
+    "Question updated.": "تم تعديل السؤال.",
+    "Question deleted.": "تم حذف السؤال."
 }
