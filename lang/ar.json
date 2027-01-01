@@ -47,7 +47,6 @@
     "Player": "لاعب",
     "Admins": "المشرفون",
     "With a character": "لديهم شخصية",
-    "No user yet.": "لا يوجد أي مستخدم بعد.",
     "Close": "إغلاق",
     "Level": "المستوى",
     "XP": "نقاط الخبرة",
@@ -56,5 +55,9 @@
     "Free points": "نقاط حرة",
     "Chosen on": "تاريخ الاختيار",
     "Updated on": "آخر تحديث",
-    "This user has not chosen a character yet.": "لم يختر هذا المستخدم شخصية بعد."
+    "This user has not chosen a character yet.": "لم يختر هذا المستخدم شخصية بعد.",
+    "Search by name": "ابحث بالاسم",
+    "Search": "بحث",
+    "Clear": "مسح",
+    "No user found.": "لم يتم العثور على أي مستخدم."
 }
