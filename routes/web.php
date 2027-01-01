@@ -34,6 +34,7 @@ Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group
     Route::redirect('/', '/admin/dashboard');
     Route::get('dashboard', AdminDashboardController::class)->name('dashboard');
     Route::get('users', [AdminUserController::class, 'index'])->name('users');
+    Route::view('questions', 'pages::admin.questions')->name('questions');
 });
 
 require __DIR__.'/settings.php';

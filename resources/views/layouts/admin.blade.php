@@ -13,7 +13,7 @@
             </a>
 
             <nav class="flex gap-1 md:flex-col">
-                @foreach (['admin.dashboard' => __('Dashboard'), 'admin.users' => __('Users')] as $route => $label)
+                @foreach (['admin.dashboard' => __('Dashboard'), 'admin.users' => __('Users'), 'admin.questions' => __('Questions')] as $route => $label)
                     <a
                         href="{{ route($route) }}"
                         @class([
