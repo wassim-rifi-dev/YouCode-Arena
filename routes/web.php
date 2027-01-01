@@ -28,4 +28,10 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [DiscordAuthController::class, 'logout'])->name('logout');
 });
 
+Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::redirect('/', '/admin/dashboard');
+    Route::view('dashboard', 'pages::admin.dashboard')->name('dashboard');
+    Route::view('users', 'pages::admin.users')->name('users');
+});
+
 require __DIR__.'/settings.php';

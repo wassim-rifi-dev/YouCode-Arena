@@ -32,5 +32,19 @@
     "Lightning.": "البرق.",
     "16 damage right away.": "16 ضرراً على الفور.",
     "Everyone starts with :points points. Only the split changes.": "الجميع يبدأ بـ :points نقطة. التوزيع وحده يختلف.",
-    "No character is available yet.": "لا توجد أي شخصية متاحة حالياً."
+    "No character is available yet.": "لا توجد أي شخصية متاحة حالياً.",
+    "Dashboard": "لوحة التحكم",
+    "Users": "المستخدمون",
+    "Log out": "تسجيل الخروج",
+    "User": "المستخدم",
+    "Character": "الشخصية",
+    "Language": "اللغة",
+    "Points": "النقاط",
+    "Wins": "الانتصارات",
+    "Streak": "السلسلة",
+    "Role": "الدور",
+    "Admin": "مشرف",
+    "Player": "لاعب",
+    "Admins": "المشرفون",
+    "With a character": "لديهم شخصية"
 }
