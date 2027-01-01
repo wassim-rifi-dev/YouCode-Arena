@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\QuestionController as AdminQuestionController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ChooseCharacterController;
 use App\Http\Controllers\DiscordAuthController;
@@ -34,6 +35,10 @@ Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group
     Route::redirect('/', '/admin/dashboard');
     Route::get('dashboard', AdminDashboardController::class)->name('dashboard');
     Route::get('users', [AdminUserController::class, 'index'])->name('users');
+    Route::get('questions', [AdminQuestionController::class, 'index'])->name('questions');
+    Route::post('questions', [AdminQuestionController::class, 'store'])->name('questions.store');
+    Route::put('questions/{question}', [AdminQuestionController::class, 'update'])->name('questions.update');
+    Route::delete('questions/{question}', [AdminQuestionController::class, 'destroy'])->name('questions.destroy');
 });
 
 require __DIR__.'/settings.php';
