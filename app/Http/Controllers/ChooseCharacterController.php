@@ -10,10 +10,14 @@ use Illuminate\Http\Request;
 class ChooseCharacterController extends Controller
 {
     /**
-     * Show the characters to a user who has not chosen one yet.
+     * Show the characters to a player who has not chosen one yet.
      */
     public function show(Request $request): View|RedirectResponse
     {
+        if ($request->user()->is_admin) {
+            return redirect()->route('admin.dashboard');
+        }
+
         if ($request->user()->userCharacter()->exists()) {
             return redirect()->route('dashboard');
         }

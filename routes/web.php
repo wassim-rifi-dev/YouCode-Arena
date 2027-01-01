@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ChooseCharacterController;
 use App\Http\Controllers\DiscordAuthController;
 use App\Http\Middleware\SetLocale;
@@ -26,6 +28,12 @@ Route::middleware('auth')->group(function () {
     Route::get('characters/choose', [ChooseCharacterController::class, 'show'])->name('characters.choose');
     Route::post('characters/{character}/choose', [ChooseCharacterController::class, 'store'])->name('characters.store');
     Route::post('logout', [DiscordAuthController::class, 'logout'])->name('logout');
+});
+
+Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::redirect('/', '/admin/dashboard');
+    Route::get('dashboard', AdminDashboardController::class)->name('dashboard');
+    Route::get('users', [AdminUserController::class, 'index'])->name('users');
 });
 
 require __DIR__.'/settings.php';
