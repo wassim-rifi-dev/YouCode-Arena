@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('characters', function (Blueprint $table) {
             $table->string('id', 1)->primary();
             $table->string('name');
-            $table->string('power');
+            $table->unsignedInteger('power');
             $table->unsignedInteger('health');
             $table->unsignedInteger('defense');
         });
@@ -39,6 +39,7 @@ return new class extends Migration
             $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
             $table->string('character_id', 1);
             $table->foreign('character_id')->references('id')->on('characters');
+            $table->unsignedInteger('power');
             $table->unsignedInteger('health');
             $table->unsignedInteger('defense');
             $table->unsignedInteger('level')->default(1);

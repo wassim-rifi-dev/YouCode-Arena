@@ -22,6 +22,7 @@ class UserCharacterFactory extends Factory
         return [
             'user_id' => User::factory(),
             'character_id' => Character::factory(),
+            'power' => fake()->numberBetween(10, 50),
             'health' => fake()->numberBetween(80, 150),
             'defense' => fake()->numberBetween(5, 30),
         ];

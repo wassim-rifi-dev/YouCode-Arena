@@ -13,6 +13,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $user_id
  * @property string $character_id
+ * @property int $power
  * @property int $health
  * @property int $defense
  * @property int $level
@@ -23,7 +24,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['character_id', 'health', 'defense', 'level', 'xp', 'free_points', 'armor', 'potion'])]
+#[Fillable(['character_id', 'power', 'health', 'defense', 'level', 'xp', 'free_points', 'armor', 'potion'])]
 class UserCharacter extends Model
 {
     /** @use HasFactory<UserCharacterFactory> */
