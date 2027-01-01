@@ -1,9 +1,18 @@
 <?php
 
 use App\Http\Controllers\DiscordAuthController;
+use App\Http\Middleware\SetLocale;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+Route::redirect('/', '/login')->name('home');
+
+Route::get('locale/{locale}', function (Request $request, string $locale) {
+    $request->session()->put('locale', $locale);
+    $request->user()?->forceFill(['locale' => $locale])->save();
+
+    return back();
+})->whereIn('locale', SetLocale::SUPPORTED)->name('locale.update');
 
 Route::middleware('guest')->group(function () {
     Route::view('login', 'pages::auth.login')->name('login');

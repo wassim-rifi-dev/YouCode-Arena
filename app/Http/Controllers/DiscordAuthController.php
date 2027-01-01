@@ -52,6 +52,7 @@ class DiscordAuthController extends Controller
             $user->forceFill([
                 'discord_id' => $discordUser->getId(),
                 'name' => $discordUser->getName(),
+                'locale' => app()->getLocale(),
             ]);
         }
 
