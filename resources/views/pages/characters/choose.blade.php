@@ -69,9 +69,12 @@
                         @endforeach
                     </dl>
 
-                    <button type="button" class="mt-2.5 min-h-11 cursor-pointer bg-black text-lg font-bold text-white hover:bg-[#1e68a8] focus-visible:outline-4 focus-visible:outline-[#ffd03f]">
-                        {{ __('Choose') }}
-                    </button>
+                    <form method="POST" action="{{ route('characters.store', $character) }}" class="mt-2.5 flex flex-col">
+                        @csrf
+                        <button type="submit" class="min-h-11 cursor-pointer bg-black text-lg font-bold text-white hover:bg-[#1e68a8] focus-visible:outline-4 focus-visible:outline-[#ffd03f]">
+                            {{ __('Choose') }}
+                        </button>
+                    </form>
                 </div>
             </li>
         @empty

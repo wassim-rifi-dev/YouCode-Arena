@@ -23,7 +23,8 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
-    Route::get('characters/choose', ChooseCharacterController::class)->name('characters.choose');
+    Route::get('characters/choose', [ChooseCharacterController::class, 'show'])->name('characters.choose');
+    Route::post('characters/{character}/choose', [ChooseCharacterController::class, 'store'])->name('characters.store');
     Route::post('logout', [DiscordAuthController::class, 'logout'])->name('logout');
 });
 
