@@ -11,29 +11,42 @@ return new class extends Migration
      */
     public function up(): void
     {
+        Schema::create('characters', function (Blueprint $table) {
+            $table->string('id', 1)->primary();
+            $table->string('name');
+            $table->string('power');
+            $table->unsignedInteger('health');
+            $table->unsignedInteger('defense');
+        });
+
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            $table->string('discord_id')->unique();
             $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('avatar')->nullable();
+            $table->string('locale', 2)->default('fr');
+            $table->unsignedInteger('points')->default(0);
+            $table->unsignedInteger('earned_points')->default(0);
+            $table->unsignedInteger('wins')->default(0);
+            $table->unsignedInteger('streak')->default(0);
+            $table->boolean('is_admin')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });
 
-        Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
-        });
-
-        Schema::create('sessions', function (Blueprint $table) {
-            $table->string('id')->primary();
-            $table->foreignId('user_id')->nullable()->index();
-            $table->string('ip_address', 45)->nullable();
-            $table->text('user_agent')->nullable();
-            $table->longText('payload');
-            $table->integer('last_activity')->index();
+        Schema::create('user_characters', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
+            $table->string('character_id', 1);
+            $table->foreign('character_id')->references('id')->on('characters');
+            $table->unsignedInteger('health');
+            $table->unsignedInteger('defense');
+            $table->unsignedInteger('level')->default(1);
+            $table->unsignedInteger('xp')->default(0);
+            $table->unsignedInteger('free_points')->default(0);
+            $table->unsignedInteger('armor')->default(0);
+            $table->unsignedInteger('potion')->default(0);
+            $table->timestamps();
         });
     }
 
@@ -42,8 +55,8 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('user_characters');
         Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
-        Schema::dropIfExists('sessions');
+        Schema::dropIfExists('characters');
     }
 };

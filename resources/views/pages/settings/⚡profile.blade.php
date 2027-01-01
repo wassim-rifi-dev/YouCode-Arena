@@ -7,7 +7,6 @@ use Livewire\Component;
 
 new #[Title('Profile settings')] class extends Component {
     public string $name = '';
-    public string $email = '';
 
     /**
      * Mount the component.
@@ -15,7 +14,6 @@ new #[Title('Profile settings')] class extends Component {
     public function mount(): void
     {
         $this->name = Auth::user()->name;
-        $this->email = Auth::user()->email;
     }
 
     /**
@@ -39,8 +37,6 @@ new #[Title('Profile settings')] class extends Component {
     <x-pages::settings.layout :heading="__('Profile')" :subheading="__('Update your name')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
             <flux:input wire:model="name" :label="__('Name')" type="text" required autofocus autocomplete="name" />
-
-            <flux:input wire:model="email" :label="__('Email')" type="email" readonly :description="__('Your email comes from your Discord account.')" />
 
             <div class="flex items-center gap-4">
                 <div class="flex items-center justify-end">

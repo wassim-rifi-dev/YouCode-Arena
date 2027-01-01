@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -14,18 +15,44 @@ use Illuminate\Support\Str;
 /**
  * @property int $id
  * @property string $name
- * @property string $email
- * @property string|null $discord_id
+ * @property string $discord_id
+ * @property string|null $avatar
+ * @property string $locale
+ * @property int $points
+ * @property int $earned_points
+ * @property int $wins
+ * @property int $streak
+ * @property bool $is_admin
  * @property string|null $remember_token
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email'])]
+#[Fillable(['name'])]
 #[Hidden(['remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'is_admin' => 'boolean',
+        ];
+    }
+
+    /**
+     * @return HasOne<UserCharacter, $this>
+     */
+    public function userCharacter(): HasOne
+    {
+        return $this->hasOne(UserCharacter::class);
+    }
 
     /**
      * Get the user's initials
