@@ -1,59 +1,34 @@
-<x-layouts::auth :title="__('Log in')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Log in to your account')" :description="__('Enter your email and password below to log in')" />
+<x-layouts::arena :title="__('Log in')">
+    <h1 class="font-arena-display text-6xl leading-none font-extrabold sm:text-[92px]">
+        {{ __('Enter the arena') }}
+    </h1>
 
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
+    <p class="mt-8 max-w-[600px] text-lg leading-8 sm:text-[22px]">
+        {{ __("Pick a fighter, challenge the other learners and make it grow until Friday's tournament.") }}
+    </p>
 
-        <x-passkey-verify />
+    <ul class="mt-6 flex flex-wrap items-end justify-center gap-x-2 sm:gap-x-2.5" aria-hidden="true">
+        @foreach (['gardien', 'fleche', 'sage', 'forgeron', 'ninja', 'ombre', 'miroir', 'foudre'] as $character)
+            <li>
+                <img src="{{ asset("images/characters/{$character}.webp") }}" alt="" class="h-28 w-[88px] origin-bottom cursor-pointer object-contain transition duration-200 ease-out hover:-translate-y-3 hover:scale-110 hover:drop-shadow-[0_0_14px_rgba(255,208,63,0.75)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 sm:h-[150px] sm:w-[120px]">
+            </li>
+        @endforeach
+    </ul>
 
-        <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
-            @csrf
+    @error('discord')
+        <p role="alert" class="mt-6 border-2 border-[#ffd03f] px-4 py-2 font-semibold text-[#ffd03f]">{{ $message }}</p>
+    @enderror
 
-            <!-- Email Address -->
-            <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
-                required
-                autofocus
-                autocomplete="email"
-                placeholder="email@example.com"
-            />
+    <a
+        href="{{ route('auth.discord.redirect') }}"
+        class="mt-6 inline-flex min-h-[60px] items-center justify-center border border-[#3942a0] bg-[#4752c4] px-10 text-xl font-bold hover:bg-[#3c46ad] focus-visible:outline-4 focus-visible:outline-[#ffd03f] sm:text-[22px]"
+        data-test="discord-login-button"
+    >
+        {{ __('Sign in with Discord') }}
+    </a>
 
-            <!-- Password -->
-            <div class="relative">
-                <flux:input
-                    name="password"
-                    :label="__('Password')"
-                    type="password"
-                    required
-                    autocomplete="current-password"
-                    :placeholder="__('Password')"
-                    viewable
-                />
-
-                @if (Route::has('password.request'))
-                    <flux:link class="absolute top-0 text-sm end-0" :href="route('password.request')" wire:navigate>
-                        {{ __('Forgot your password?') }}
-                    </flux:link>
-                @endif
-            </div>
-
-            <!-- Remember Me -->
-            <flux:checkbox name="remember" :label="__('Remember me')" :checked="old('remember')" />
-
-            <div class="flex items-center justify-end">
-                <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">
-                    {{ __('Log in') }}
-                </flux:button>
-            </div>
-        </form>
-
-        <div class="space-x-1 text-sm text-center rtl:space-x-reverse text-zinc-600 dark:text-zinc-400">
-            <span>{{ __('Don\'t have an account?') }}</span>
-            <flux:link :href="route('register')" wire:navigate>{{ __('Sign up') }}</flux:link>
-        </div>
-    </div>
-</x-layouts::auth>
+    <nav class="mt-14 flex gap-8 text-lg">
+        <a href="#" class="underline underline-offset-4 hover:text-[#ffd03f]">{{ __('How it works') }}</a>
+        <a href="#" class="underline underline-offset-4 hover:text-[#ffd03f]">{{ __('Tournament') }}</a>
+    </nav>
+</x-layouts::arena>
