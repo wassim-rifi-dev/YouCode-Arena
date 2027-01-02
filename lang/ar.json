@@ -115,5 +115,9 @@
     "Challenge": "تحدَّ",
     "Notifications": "الإشعارات",
     ":name challenged you to a duel.": "تحداك :name في نزال.",
-    "The tournament starts on Friday.": "تبدأ البطولة يوم الجمعة."
+    "The tournament starts on Friday.": "تبدأ البطولة يوم الجمعة.",
+    "Account menu": "قائمة الحساب",
+    "Profile": "الملف الشخصي",
+    "Settings": "الإعدادات",
+    "Administration": "الإدارة"
 }

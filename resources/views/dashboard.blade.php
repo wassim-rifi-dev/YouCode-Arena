@@ -38,7 +38,7 @@
             </div>
             <span class="bg-[#ffd03f] px-3 py-1 text-[15px] font-bold">{{ __(':points points', ['points' => $player['points']]) }}</span>
 
-            <details class="relative" onkeydown="if (event.key === 'Escape') this.open = false">
+            <details name="header-menu" class="relative" onkeydown="if (event.key === 'Escape') this.open = false">
                 <summary
                     class="relative flex size-11 cursor-pointer list-none items-center justify-center border-2 border-black hover:bg-zinc-100 focus-visible:outline-4 focus-visible:outline-[#ffd03f] [&::-webkit-details-marker]:hidden"
                     aria-label="{{ __('Notifications') }} ({{ count($notifications) }})"

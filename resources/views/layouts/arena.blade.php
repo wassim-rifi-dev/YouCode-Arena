@@ -13,28 +13,35 @@
             {{ $header ?? '' }}
 
             <div class="flex items-center gap-2">
-            <nav class="flex gap-1">
-                @foreach (['ar' => 'ع', 'en' => 'EN', 'fr' => 'FR'] as $locale => $label)
-                    <a
-                        href="{{ route('locale.update', $locale) }}"
-                        lang="{{ $locale }}"
-                        @class([
-                            'flex size-11 items-center justify-center border-2 border-black text-[15px] font-bold',
-                            'bg-[#1e68a8] text-white' => app()->getLocale() === $locale,
-                            'bg-white hover:bg-zinc-100' => app()->getLocale() !== $locale,
-                        ])
-                        @if (app()->getLocale() === $locale) aria-current="true" @endif
-                    >{{ $label }}</a>
-                @endforeach
-            </nav>
-
                 @auth
-                    @if (request()->routeIs('dashboard'))
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button type="submit" class="h-11 cursor-pointer border-2 border-black px-3 text-[15px] font-bold hover:bg-zinc-100">{{ __('Log out') }}</button>
-                        </form>
-                    @endif
+                    <details name="header-menu" class="relative" onkeydown="if (event.key === 'Escape') this.open = false">
+                        <summary
+                            class="flex size-12 cursor-pointer list-none items-center justify-center overflow-hidden rounded-full border-2 border-black bg-[#1e68a8] text-lg font-bold text-white focus-visible:outline-4 focus-visible:outline-[#ffd03f] [&::-webkit-details-marker]:hidden"
+                            aria-label="{{ __('Account menu') }}"
+                        >
+                            @if (auth()->user()->avatar)
+                                <img src="{{ auth()->user()->avatar }}" alt="" class="size-full object-cover">
+                            @else
+                                <span aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                            @endif
+                        </summary>
+
+                        <div class="absolute end-0 top-full z-20 mt-2 w-56 border-2 border-black bg-white text-black shadow-lg" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
+                            <p class="truncate border-b-2 border-black px-4 py-2 font-bold">{{ auth()->user()->name }}</p>
+
+                            <a href="{{ route('profile.edit') }}" class="flex min-h-11 items-center px-4 hover:bg-zinc-100">{{ __('Profile') }}</a>
+                            <a href="{{ route('appearance.edit') }}" class="flex min-h-11 items-center px-4 hover:bg-zinc-100">{{ __('Settings') }}</a>
+
+                            @can('admin')
+                                <a href="{{ route('admin.dashboard') }}" class="flex min-h-11 items-center px-4 hover:bg-zinc-100">{{ __('Administration') }}</a>
+                            @endcan
+
+                            <form method="POST" action="{{ route('logout') }}" class="border-t border-[#dbe3ec]">
+                                @csrf
+                                <button type="submit" class="flex min-h-11 w-full cursor-pointer items-center px-4 font-semibold text-red-700 hover:bg-red-50">{{ __('Log out') }}</button>
+                            </form>
+                        </div>
+                    </details>
                 @endauth
             </div>
         </header>
@@ -42,6 +49,13 @@
         <main class="{{ $mainClass ?? 'flex flex-1 flex-col items-center justify-center px-4 py-10 text-center' }}">
             {{ $slot }}
         </main>
+
+        <script>
+            // Close the header menus on a click outside of them.
+            document.addEventListener('click', (event) => {
+                document.querySelectorAll('details[name="header-menu"][open]').forEach((menu) => menu.open = menu.contains(event.target));
+            });
+        </script>
 
         @fluxScripts
     </body>
