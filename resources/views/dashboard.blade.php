@@ -89,9 +89,24 @@
         <h1 class="font-arena-display text-5xl leading-none font-extrabold sm:text-[58px]">{{ __('Who do you want to challenge?') }}</h1>
         <p class="mt-3 text-lg">{{ __('Only players close to your level appear.') }}</p>
 
+        <input
+            type="search"
+            placeholder="{{ __('Search by name') }}"
+            aria-label="{{ __('Search by name') }}"
+            autocomplete="off"
+            class="mt-4 min-h-11 w-full max-w-sm border-2 border-black bg-white px-3 scheme-light focus-visible:outline-4 focus-visible:outline-[#ffd03f] lg:mt-[2svh]"
+            oninput="
+                const search = this.value.trim().toLowerCase();
+                const opponents = [...document.querySelectorAll('[data-opponent]')];
+                opponents.forEach((opponent) => opponent.hidden = ! opponent.dataset.opponent.includes(search));
+                document.getElementById('no-opponent').hidden = opponents.some((opponent) => ! opponent.hidden);
+            "
+        >
+        <p id="no-opponent" role="status" class="mt-4 text-lg font-semibold" hidden>{{ __('No user found.') }}</p>
+
         <ul class="mt-4 flex flex-col gap-3.5 lg:mt-[2svh] lg:gap-[1.5svh]">
             @foreach ($opponents as $opponent)
-                <li class="flex flex-wrap items-center gap-4 border-[3px] border-black p-4 sm:gap-6 lg:py-[1.5svh]">
+                <li data-opponent="{{ mb_strtolower($opponent['name']) }}" class="flex flex-wrap items-center gap-4 border-[3px] border-black p-4 sm:gap-6 lg:py-[1.5svh]">
                     <img src="{{ asset('images/characters/'.Str::slug($opponent['character']).'.webp') }}" alt="" class="h-[122px] w-[108px] -scale-x-100 object-contain lg:h-[clamp(56px,13svh,122px)]">
                     <div class="min-w-0 flex-1">
                         <h2 class="text-3xl font-bold">{{ $opponent['name'] }}</h2>
