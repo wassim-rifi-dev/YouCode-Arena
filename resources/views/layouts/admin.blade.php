@@ -6,8 +6,8 @@
     <body class="flex min-h-svh flex-col bg-[#eef1f6] font-arena text-[#0d2343] antialiased md:flex-row">
         <aside class="flex shrink-0 flex-col gap-6 border-b-[6px] border-[#ffd03f] bg-[#0d2343] p-4 text-white md:sticky md:top-0 md:h-svh md:w-64 md:self-start md:overflow-y-auto md:border-e-[6px] md:border-b-0">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
-                <span class="flex h-12 w-24 items-center bg-white">
-                    <img src="{{ asset('images/youcode-logo.png') }}" alt="YouCode" class="h-12 w-24 object-cover">
+                <span class="flex size-14 items-center justify-center bg-white">
+                    <img src="{{ asset('images/arena-logo.png') }}" alt="" class="size-12 object-contain">
                 </span>
                 <span class="font-arena-display text-3xl leading-none font-extrabold">Arena</span>
             </a>

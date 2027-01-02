@@ -6,7 +6,7 @@
     <body class="flex min-h-svh flex-col bg-[#0d2343] font-arena text-white antialiased {{ $bodyClass ?? '' }}">
         <header dir="ltr" class="flex min-h-[74px] flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b-[6px] border-[#ffd03f] bg-white px-4 py-1 text-black sm:px-7">
             <a href="{{ route('home') }}" class="flex items-center gap-4 sm:gap-6">
-                <img src="{{ asset('images/youcode-logo.png') }}" alt="YouCode" class="h-12 w-24 object-cover">
+                <img src="{{ asset('images/arena-logo.png') }}" alt="" class="size-14 object-contain">
                 <span class="font-arena-display text-[34px] leading-none font-extrabold">Arena</span>
             </a>
 
