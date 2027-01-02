@@ -119,5 +119,10 @@
     "Account menu": "Menu du compte",
     "Profile": "Profil",
     "Settings": "Paramètres",
-    "Administration": "Administration"
+    "Administration": "Administration",
+    "No notifications yet.": "Aucune notification pour le moment.",
+    "Win streak: :count": "Série de victoires : :count",
+    "No opponent yet": "Pas encore d’adversaire",
+    "No other player is close to your level for now. Come back soon!": "Aucun autre joueur proche de ton niveau pour le moment. Reviens bientôt !",
+    "Refresh": "Actualiser"
 }

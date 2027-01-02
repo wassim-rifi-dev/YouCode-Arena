@@ -1,17 +1,9 @@
 @php
-    // Static data for now: nothing on this page comes from the database yet.
-    $player = ['character' => 'Gardien', 'level' => 2, 'xp' => 35, 'xpMax' => 100, 'points' => 180, 'streak' => 2, 'multiplier' => 1.5];
-    $stats = [__('Health') => 4, __('Strength') => 3, __('Defense') => 3, __('Speed') => 2];
-    $opponents = [
-        ['name' => 'Anas', 'character' => 'Miroir', 'level' => 2, 'health' => 116],
-        ['name' => 'Nada', 'character' => 'Foudre', 'level' => 3, 'health' => 116],
-        ['name' => 'Amine', 'character' => 'Gardien', 'level' => 1, 'health' => 116],
+    $stats = [
+        'health' => __('Health'),
+        'power' => __('Strength'),
+        'defense' => __('Defense'),
     ];
-    $notifications = [
-        __(':name challenged you to a duel.', ['name' => 'Nada']),
-        __('The tournament starts on Friday.'),
-    ];
-    $multiplier = app()->getLocale() === 'fr' ? str_replace('.', ',', (string) $player['multiplier']) : (string) $player['multiplier'];
 @endphp
 
 <x-layouts::arena :title="__('Arena')" body-class="lg:h-svh lg:overflow-hidden" main-class="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
@@ -29,22 +21,21 @@
         <div class="flex items-center gap-3">
             <div class="w-[150px]">
                 <div class="flex justify-between text-[15px]">
-                    <span class="font-bold">{{ __('Level :level', ['level' => $player['level']]) }}</span>
-                    <span>{{ $player['xp'] }}/{{ $player['xpMax'] }} XP</span>
+                    <span class="font-bold">{{ __('Level :level', ['level' => $player->level]) }}</span>
+                    <span>{{ $player->xp }}/{{ $xpMax }} XP</span>
                 </div>
-                <div role="progressbar" aria-label="XP" aria-valuenow="{{ $player['xp'] }}" aria-valuemin="0" aria-valuemax="{{ $player['xpMax'] }}" class="h-2.5 bg-[#dbe3ec]">
-                    <div class="h-full bg-[#1e68a8]" style="width: {{ $player['xp'] / $player['xpMax'] * 100 }}%"></div>
+                <div role="progressbar" aria-label="XP" aria-valuenow="{{ $player->xp }}" aria-valuemin="0" aria-valuemax="{{ $xpMax }}" class="h-2.5 bg-[#dbe3ec]">
+                    <div class="h-full bg-[#1e68a8]" style="width: {{ min(100, $player->xp / $xpMax * 100) }}%"></div>
                 </div>
             </div>
-            <span class="bg-[#ffd03f] px-3 py-1 text-[15px] font-bold">{{ __(':points points', ['points' => $player['points']]) }}</span>
+            <span class="bg-[#ffd03f] px-3 py-1 text-[15px] font-bold">{{ __(':points points', ['points' => $user->points]) }}</span>
 
             <details name="header-menu" class="relative" onkeydown="if (event.key === 'Escape') this.open = false">
                 <summary
                     class="relative flex size-11 cursor-pointer list-none items-center justify-center border-2 border-black hover:bg-zinc-100 focus-visible:outline-4 focus-visible:outline-[#ffd03f] [&::-webkit-details-marker]:hidden"
-                    aria-label="{{ __('Notifications') }} ({{ count($notifications) }})"
+                    aria-label="{{ __('Notifications') }}"
                 >
                     <flux:icon.bell class="size-5" />
-                    <span class="absolute -end-2 -top-2 flex size-5 items-center justify-center rounded-full bg-[#c50000] text-xs font-bold text-white" aria-hidden="true">{{ count($notifications) }}</span>
                 </summary>
 
                 <div
@@ -52,11 +43,7 @@
                     dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}"
                 >
                     <h2 class="border-b-2 border-black px-4 py-2 font-bold">{{ __('Notifications') }}</h2>
-                    <ul class="divide-y divide-[#dbe3ec] text-[15px]">
-                        @foreach ($notifications as $notification)
-                            <li class="px-4 py-3">{{ $notification }}</li>
-                        @endforeach
-                    </ul>
+                    <p class="px-4 py-6 text-center text-[15px] text-zinc-600">{{ __('No notifications yet.') }}</p>
                 </div>
             </details>
         </div>
@@ -66,57 +53,68 @@
         <div class="relative flex w-full max-w-[360px] justify-center p-8 lg:p-[2.5svh]">
             <span class="absolute start-0 top-0 size-16 border-s-[9px] border-t-[9px] border-white" aria-hidden="true"></span>
             <span class="absolute end-0 bottom-0 size-16 border-e-[9px] border-b-[9px] border-white" aria-hidden="true"></span>
-            <img src="{{ asset('images/characters/'.Str::slug($player['character']).'.webp') }}" alt="{{ $player['character'] }}" class="h-[340px] w-auto object-contain lg:h-[clamp(110px,34svh,340px)]">
+            <img src="{{ asset('images/characters/'.Str::slug($player->character->name).'.webp') }}" alt="{{ $player->character->name }}" class="h-[340px] w-auto object-contain lg:h-[clamp(110px,34svh,340px)]">
         </div>
 
         <h2 class="mt-5 font-arena-display text-5xl lg:mt-[1.5svh] leading-none font-extrabold">{{ __('You') }}</h2>
-        <p class="text-lg">{{ __(':character, Level :level', ['character' => $player['character'], 'level' => $player['level']]) }}</p>
+        <p class="text-lg">{{ __(':character, Level :level', ['character' => $player->character->name, 'level' => $player->level]) }}</p>
 
-        <dl class="mt-3 grid w-full max-w-[280px] grid-cols-[80px_1fr_24px] items-center gap-x-3 gap-y-1 text-start">
-            @foreach ($stats as $label => $value)
+        <dl class="mt-3 grid w-full max-w-[280px] grid-cols-[80px_1fr_32px] items-center gap-x-3 gap-y-1 text-start">
+            @foreach ($stats as $stat => $label)
                 <dt>{{ $label }}</dt>
                 <dd class="h-2.5 bg-[#274673]" aria-hidden="true">
-                    <div class="h-full bg-[#ffd03f]" style="width: {{ $value * 10 }}%"></div>
+                    <div class="h-full bg-[#ffd03f]" style="width: {{ min(100, $player->$stat / max(1, $statMaximums[$stat]) * 100) }}%"></div>
                 </dd>
-                <dd class="text-end font-bold">{{ $value }}</dd>
+                <dd class="text-end font-bold">{{ $player->$stat }}</dd>
             @endforeach
         </dl>
 
-        <p class="mt-3 bg-[#ffd03f] px-4 py-1.5 font-bold text-black">{{ __('Win streak: :count, XP × :multiplier', ['count' => $player['streak'], 'multiplier' => $multiplier]) }}</p>
+        <p class="mt-3 bg-[#ffd03f] px-4 py-1.5 font-bold text-black">{{ __('Win streak: :count', ['count' => $user->streak]) }}</p>
     </aside>
 
     <section class="min-w-0 flex-1 bg-white px-4 py-8 text-black sm:px-8 lg:overflow-y-auto lg:py-[3svh]">
         <h1 class="font-arena-display text-5xl leading-none font-extrabold sm:text-[58px]">{{ __('Who do you want to challenge?') }}</h1>
         <p class="mt-3 text-lg">{{ __('Only players close to your level appear.') }}</p>
 
-        <input
-            type="search"
-            placeholder="{{ __('Search by name') }}"
-            aria-label="{{ __('Search by name') }}"
-            autocomplete="off"
-            class="mt-4 min-h-11 w-full max-w-sm border-2 border-black bg-white px-3 scheme-light focus-visible:outline-4 focus-visible:outline-[#ffd03f] lg:mt-[2svh]"
-            oninput="
-                const search = this.value.trim().toLowerCase();
-                const opponents = [...document.querySelectorAll('[data-opponent]')];
-                opponents.forEach((opponent) => opponent.hidden = ! opponent.dataset.opponent.includes(search));
-                document.getElementById('no-opponent').hidden = opponents.some((opponent) => ! opponent.hidden);
-            "
-        >
-        <p id="no-opponent" role="status" class="mt-4 text-lg font-semibold" hidden>{{ __('No user found.') }}</p>
+        @if ($opponents->isEmpty())
+            <div class="mt-6 flex flex-col items-center gap-3 border-[3px] border-dashed border-black px-6 py-10 text-center lg:mt-[3svh]">
+                <span class="flex size-20 items-center justify-center rounded-full bg-[#ffd03f]" aria-hidden="true">
+                    <flux:icon.users class="size-10" />
+                </span>
+                <h2 class="font-arena-display text-4xl leading-none font-extrabold">{{ __('No opponent yet') }}</h2>
+                <p class="max-w-sm text-lg">{{ __('No other player is close to your level for now. Come back soon!') }}</p>
+                <a href="{{ route('dashboard') }}" class="mt-2 flex min-h-[54px] items-center bg-black px-8 text-lg font-bold text-white hover:bg-zinc-800 focus-visible:outline-4 focus-visible:outline-[#ffd03f]">{{ __('Refresh') }}</a>
+            </div>
+        @else
+            <input
+                type="search"
+                placeholder="{{ __('Search by name') }}"
+                aria-label="{{ __('Search by name') }}"
+                autocomplete="off"
+                class="mt-4 min-h-11 w-full max-w-sm border-2 border-black bg-white px-3 scheme-light focus-visible:outline-4 focus-visible:outline-[#ffd03f] lg:mt-[2svh]"
+                oninput="
+                    const search = this.value.trim().toLowerCase();
+                    const opponents = [...document.querySelectorAll('[data-opponent]')];
+                    opponents.forEach((opponent) => opponent.hidden = ! opponent.dataset.opponent.includes(search));
+                    document.getElementById('no-opponent').hidden = opponents.some((opponent) => ! opponent.hidden);
+                "
+            >
+            <p id="no-opponent" role="status" class="mt-4 text-lg font-semibold" hidden>{{ __('No user found.') }}</p>
 
-        <ul class="mt-4 flex flex-col gap-3.5 lg:mt-[2svh] lg:gap-[1.5svh]">
-            @foreach ($opponents as $opponent)
-                <li data-opponent="{{ mb_strtolower($opponent['name']) }}" class="flex flex-wrap items-center gap-4 border-[3px] border-black p-4 sm:gap-6 lg:py-[1.5svh]">
-                    <img src="{{ asset('images/characters/'.Str::slug($opponent['character']).'.webp') }}" alt="" class="h-[122px] w-[108px] -scale-x-100 object-contain lg:h-[clamp(56px,13svh,122px)]">
-                    <div class="min-w-0 flex-1">
-                        <h2 class="text-3xl font-bold">{{ $opponent['name'] }}</h2>
-                        <p class="text-[17px]">{{ __(':character, Level :level, :health HP', $opponent) }}</p>
-                    </div>
-                    <button type="button" class="min-h-[54px] cursor-pointer bg-[#c50000] px-9 text-xl font-bold text-white hover:bg-[#a00000] focus-visible:outline-4 focus-visible:outline-[#ffd03f]">
-                        {{ __('Challenge') }}
-                    </button>
-                </li>
-            @endforeach
-        </ul>
+            <ul class="mt-4 flex flex-col gap-3.5 lg:mt-[2svh] lg:gap-[1.5svh]">
+                @foreach ($opponents as $opponent)
+                    <li data-opponent="{{ mb_strtolower($opponent->name) }}" class="flex flex-wrap items-center gap-4 border-[3px] border-black p-4 sm:gap-6 lg:py-[1.5svh]">
+                        <img src="{{ asset('images/characters/'.Str::slug($opponent->userCharacter->character->name).'.webp') }}" alt="" class="h-[122px] w-[108px] -scale-x-100 object-contain lg:h-[clamp(56px,13svh,122px)]">
+                        <div class="min-w-0 flex-1">
+                            <h2 class="truncate text-3xl font-bold">{{ $opponent->name }}</h2>
+                            <p class="text-[17px]">{{ __(':character, Level :level, :health HP', ['character' => $opponent->userCharacter->character->name, 'level' => $opponent->userCharacter->level, 'health' => $opponent->userCharacter->health]) }}</p>
+                        </div>
+                        <button type="button" class="min-h-[54px] cursor-pointer bg-[#c50000] px-9 text-xl font-bold text-white hover:bg-[#a00000] focus-visible:outline-4 focus-visible:outline-[#ffd03f]">
+                            {{ __('Challenge') }}
+                        </button>
+                    </li>
+                @endforeach
+            </ul>
+        @endif
     </section>
 </x-layouts::arena>
