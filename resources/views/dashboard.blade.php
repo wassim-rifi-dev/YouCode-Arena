@@ -83,22 +83,28 @@
                 </span>
                 <h2 class="font-arena-display text-4xl leading-none font-extrabold">{{ __('No opponent yet') }}</h2>
                 <p class="max-w-sm text-lg">{{ __('No other player is close to your level for now. Come back soon!') }}</p>
-                <a href="{{ route('dashboard') }}" class="mt-2 flex min-h-[54px] items-center bg-black px-8 text-lg font-bold text-white hover:bg-zinc-800 focus-visible:outline-4 focus-visible:outline-[#ffd03f]">{{ __('Refresh') }}</a>
+                <div class="mt-2 flex flex-wrap justify-center gap-3">
+                    <x-invite-button class="min-h-[54px] text-lg" />
+                    <a href="{{ route('dashboard') }}" class="flex min-h-[54px] items-center bg-black px-8 text-lg font-bold text-white hover:bg-zinc-800 focus-visible:outline-4 focus-visible:outline-[#ffd03f]">{{ __('Refresh') }}</a>
+                </div>
             </div>
         @else
-            <input
-                type="search"
-                placeholder="{{ __('Search by name') }}"
-                aria-label="{{ __('Search by name') }}"
-                autocomplete="off"
-                class="mt-4 min-h-11 w-full max-w-sm border-2 border-black bg-white px-3 scheme-light focus-visible:outline-4 focus-visible:outline-[#ffd03f] lg:mt-[2svh]"
-                oninput="
-                    const search = this.value.trim().toLowerCase();
-                    const opponents = [...document.querySelectorAll('[data-opponent]')];
-                    opponents.forEach((opponent) => opponent.hidden = ! opponent.dataset.opponent.includes(search));
-                    document.getElementById('no-opponent').hidden = opponents.some((opponent) => ! opponent.hidden);
-                "
-            >
+            <div class="mt-4 flex flex-wrap gap-3 lg:mt-[2svh]">
+                <input
+                    type="search"
+                    placeholder="{{ __('Search by name') }}"
+                    aria-label="{{ __('Search by name') }}"
+                    autocomplete="off"
+                    class="min-h-11 w-full max-w-sm border-2 border-black bg-white px-3 scheme-light focus-visible:outline-4 focus-visible:outline-[#ffd03f]"
+                    oninput="
+                        const search = this.value.trim().toLowerCase();
+                        const opponents = [...document.querySelectorAll('[data-opponent]')];
+                        opponents.forEach((opponent) => opponent.hidden = ! opponent.dataset.opponent.includes(search));
+                        document.getElementById('no-opponent').hidden = opponents.some((opponent) => ! opponent.hidden);
+                    "
+                >
+                <x-invite-button class="min-h-11" />
+            </div>
             <p id="no-opponent" role="status" class="mt-4 text-lg font-semibold" hidden>{{ __('No user found.') }}</p>
 
             <ul class="mt-4 flex flex-col gap-3.5 lg:mt-[2svh] lg:gap-[1.5svh]">
