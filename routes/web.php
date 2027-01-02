@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\QuestionController as AdminQuestionController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\ChooseCharacterController;
 use App\Http\Controllers\DiscordAuthController;
+use App\Http\Controllers\HomeController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -25,7 +26,7 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', HomeController::class)->name('dashboard');
     Route::get('characters/choose', [ChooseCharacterController::class, 'show'])->name('characters.choose');
     Route::post('characters/{character}/choose', [ChooseCharacterController::class, 'store'])->name('characters.store');
     Route::post('logout', [DiscordAuthController::class, 'logout'])->name('logout');
